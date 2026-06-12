@@ -2,7 +2,7 @@ import React from 'react'
 import LoadingState from './components/LoadingState'
 import ErrorState from './components/ErrorState'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faNotEqual } from '@fortawesome/free-solid-svg-icons'
+import { faFolder } from '@fortawesome/free-solid-svg-icons'
 import SearchBar from './components/SearchBar'
 import FilterBar from './components/FilterBar'
 import PostGrid from './components/PostGrid'
@@ -109,7 +109,7 @@ const App = () => {
     <div className='app'>
       <div className="header">
         <div className="left-header">
-          <FontAwesomeIcon icon={faNotEqual} />
+          <FontAwesomeIcon icon={faFolder} />
           <h1>ReadIt</h1>
         </div>
 
@@ -124,7 +124,7 @@ const App = () => {
       <FilterBar category={category} onCategoryChange={handleCategoryChange} startResult={startResult} endResult={endResult} totalResults={totalResults} />
       
       {loading === false && error === null && <PostGrid posts={filteredPosts} onSelect={handleSelectPost}/> }
-      <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={handlePageChange} onPerPageChange={handlePerPageChange} perPage={perPage} />
+      {filteredPosts.length > 0 && <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={handlePageChange} onPerPageChange={handlePerPageChange} perPage={perPage} />}
 
       {selectedPost !== null && <PostModal post={selectedPost} onClose={handleCloseModal} />}
     </div>

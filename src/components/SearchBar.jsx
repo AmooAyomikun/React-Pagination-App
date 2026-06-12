@@ -14,6 +14,7 @@ const SearchBar = ({query, onQueryChange, onSearch}) => {
         <input 
                 type="text" 
                 value={query} 
+                onKeyDown={handleKeydown}
                 onChange={(e) => onQueryChange(e.target.value)} 
                 placeholder='Search articles...'
         />
